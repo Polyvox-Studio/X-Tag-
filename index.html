@@ -194,9 +194,11 @@ function drawCart(){
   }).join("") : '<p class="msg">Your cart is empty. Add an item to start an order.</p>';
   $("checkout").style.display = cart.length ? "block" : "none";
 }
-function open(o){
-  $("drawer").classList.toggle("open",o); $("shade").classList.toggle("open",o);
+function setCartDrawer(o){
+  $("drawer").classList.toggle("open",o);
+  $("shade").classList.toggle("open",o);
   $("drawer").setAttribute("aria-hidden",!o);
+}
 }
 $("grid").onclick = function(e){
   var t = e.target;
@@ -214,9 +216,9 @@ $("lines").onclick = function(e){
   if(cart[i].q<1) cart.splice(i,1);
   drawCart();
 };
-$("openCart").onclick = function(){open(true)};
-$("closeCart").onclick = $("shade").onclick = function(){open(false)};
-document.addEventListener("keydown",function(e){if(e.key==="Escape")open(false)});
+$("openCart").onclick = function(){setCartDrawer(true)};
+$("closeCart").onclick = $("shade").onclick = function(){setCartDrawer(false)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")setCartDrawer(false)});
 function buildOrder(){
   var name=$("fname").value.trim(), ph=$("fphone").value.trim(), ad=$("faddr").value.trim();
   if(!name||!ph||!ad){$("err").textContent="Enter your name, phone and delivery address to send the order.";return null}
