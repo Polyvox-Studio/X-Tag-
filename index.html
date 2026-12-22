@@ -189,6 +189,8 @@ var CUR = "Rs ";
 var SIZE_PRICE = {M:1950, L:1950, XL:2000};
 var BAGGY_BASE = 2000; // placeholder price for baggy, change when final
 var DISCOUNT = 15; // percent off, all sizes and colors
+var SET_BASE = 3500;
+var SET_SALE = 2999;
 function basePrice(s,x){ if(x && x.t==="baggy") return BAGGY_BASE; return SIZE_PRICE[s] || 2000; }
 var SWEAT_FINAL = {M:1650, L:1650}; // final sale price for sweatshirts M and L (XL follows the discount)
 function priceOf(s,x){ if(x && x.t!=="baggy" && SWEAT_FINAL[s]) return SWEAT_FINAL[s]; return Math.round(basePrice(s,x) * (100 - DISCOUNT) / 100); }
@@ -336,7 +338,7 @@ function drawBuilder(){
   $("bgc").innerHTML = sws(B,"bc",setSel.bc);
   $("sws").innerHTML = szs(["M","L","XL"],"ss",setSel.ss);
   $("bgs").innerHTML = szs(["M","L"],"bs",setSel.bs);
-  var tot=priceOf(setSel.ss,sw)+priceOf(setSel.bs,bg), was=basePrice(setSel.ss,sw)+basePrice(setSel.bs,bg);
+  var tot=SET_SALE, was=SET_BASE;
   $("prev").innerHTML = '<img src="'+sw.img+'" alt="'+esc(sw.n)+'">'+(bg.img?'<img class="pb" src="'+bg.img+'" alt="'+esc(bg.n)+'">':baggySvg(bg.col,bg.n).replace("<svg ",'<svg class="pb" '))+'<p>'+cname(sw)+' sweatshirt + '+cname(bg)+' baggy</p>';
   $("setprice").innerHTML = '<s class="was">'+money(was)+'</s><span>'+money(tot)+'</span>';
 }
@@ -348,7 +350,7 @@ $("builder").onclick = function(e){
 $("addSet").onclick = function(){
   var sw=P[setSel.sc], bg=B[setSel.bc], id="set-"+setSel.sc+setSel.ss+"-"+setSel.bc+setSel.bs;
   var ex = cart.filter(function(l){return l.id===id})[0];
-  if(ex) ex.q++; else cart.push({id:id,n:"Set: "+cname(sw)+" Sweatshirt + "+cname(bg)+" Baggy",p:priceOf(setSel.ss,sw)+priceOf(setSel.bs,bg),s:setSel.ss+"/"+setSel.bs,lab:"Sweatshirt "+setSel.ss+" + Baggy "+setSel.bs,q:1});
+  if(ex) ex.q++; else cart.push({id:id,n:"Set: "+cname(sw)+" Sweatshirt + "+cname(bg)+" Baggy",p:SET_SALE,s:setSel.ss+"/"+setSel.bs,lab:"Sweatshirt "+setSel.ss+" + Baggy "+setSel.bs,q:1});
   $("sent").hidden=true; drawCart(); toast("Set added to cart"); bump();
 };
 $("tabs").onclick = function(e){
